@@ -1,22 +1,30 @@
-### LoginScreen << View >> 
+### LoginScreen << View >>
 
 | Responsibilities | Collaborators |
 | --- | --- |
-| Display the login screen and a button to continue. | LoginController |
-| Send sign-in or device identification requests to the controller to check what in the firebase. | LoginController |
-| Show a loading message while the user's information is being checked. | LoginController |
+| Show the login screen and a button to continue and which roles the user can access.  | LoginController |
+| Send a sign-in or device identification request to the controller. | LoginController |
+| Show a loading message while the user's information is checked. | LoginController |
 | Show an error message if the user cannot sign in. | LoginController |
-| Show the roles the user is allowed to access. | LoginController |
-| Send the user's selected role to the controller. | LoginController |
 
-### LoginController << Controller >> 
+### LoginController << Controller >>
 
 | Responsibilities | Collaborators |
 | --- | --- |
 | Receive sign-in or device identification requests from the login screen. | LoginScreen |
-| Ask the repository to identify or sign in the user using Firebase. | UserRepository which is method to access the firebase |
-| Get the user's assigned roles from the repository. | UserRepository |
-| Give the login screen the roles the user can access. | LoginScreen |
-| Check that the selected role is one of the user's assigned roles. | UserRepository |
-| Provide loading updates and error messages to the login screen. | LoginScreen |
-| Choose the correct home screen and request navigation through a callback. | LoginScreen |
+| Ask the repository to identify or sign in the user through Firebase. | Function in the loginController UserRepository |
+| Get the roles assigned to the user. | Profile |
+| Tell the login screen which roles the user can access. | LoginScreen |
+| Check that the user has the selected role. | Profile |
+| Tell the login screen when to show loading or error messages. | LoginScreen |
+
+### Profile << Model >>
+
+| Responsibilities | Collaborators |
+| --- | --- |
+| Keep the user's unique ID. | UserRepository |
+| Keep the user's name, email, and phone number. | UserRepository |
+| Keep a reference to the user's profile image. | UserRepository |
+| Keep the roles assigned to the user. A user can have more than one role. | UserRepository, LoginController |
+| Keep the user's notification preference. | UserRepository |
+| Check whether the user has a given role. | LoginController |
