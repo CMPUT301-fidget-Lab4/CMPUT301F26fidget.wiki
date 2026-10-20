@@ -34,6 +34,7 @@
 | View app policy & guidelines | AppPolicy |
 | Rate a campsite | Campsite, Time/Date | 
 | View QR Codes | QRcodeScanner |
+| Have the ability to contact owners of campsites| Messages |
 
 
 
