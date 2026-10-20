@@ -1,7 +1,7 @@
 ### Lottery 
 | Responsibilities | Collaborators |
 | --- | --- |
-| Store its ID, creator, campsites, registration dates, booking period, and number of winners. | Profile, UserRepository |
+| Store its ID, creator, campsite(s), registration dates, booking period, and number of winners. | Profile, UserRepository |
 | Keep the waiting list and draw results. | MyEntriesView, Campsite | 
 
 ### QRScanner
