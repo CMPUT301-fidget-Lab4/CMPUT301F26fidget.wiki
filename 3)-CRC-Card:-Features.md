@@ -31,8 +31,10 @@
 |Give out notifications on winning or losing a lottery | Lottery | 
 |Give out notifications on cancelling a reservation | Reservation, MyEntriesView, InboxView | 
 
-
-
+### CampRating 
+| Responsibilities | Collaborators |
+| --- | --- |
+| Have the ability to give a rating on a campsite| Campsite | 
 
 
 
