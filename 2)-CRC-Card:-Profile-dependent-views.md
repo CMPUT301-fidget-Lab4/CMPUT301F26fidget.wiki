@@ -2,7 +2,7 @@
 
 | Responsibilities | Collaborators |
 | --- | --- |
-| Show Discover, My Entries, Inbox, and Profile in the bottom navigation bar. | DiscoverView, MyEntriesView, InboxView, ProfileView |
+| Show Discover, My Entries, Inbox, and Profile in the navigation bar. | DiscoverView, MyEntriesView, InboxView, ProfileView |
 | Show the selected screen  and the navigation available. | DiscoverView, MyEntriesView, InboxView, ProfileView |
 
 ### DiscoverView 
