@@ -37,7 +37,7 @@
 
 
 
-### AppPolicyView << View >>
+### AppPolicy
 
 | Responsibilities | Collaborators |
 | --- | --- |
