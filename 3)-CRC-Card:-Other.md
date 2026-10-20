@@ -1,0 +1,30 @@
+### Lottery 
+
+| Responsibilities | Collaborators |
+| --- | --- |
+| Store its ID, creator, campsites, registration dates, booking period, and number of winners. | Profile, UserRepository |
+| Keep the waiting list and draw results. | MyEntriesView |
+
+### QRScanner
+
+| Responsibilities | Collaborators |
+| --- | --- |
+| Read a QR code and identify the campsite. | Campsite |
+
+### Campsite 
+
+| Responsibilities | Collaborators |
+| --- | --- |
+| Store the campsite's name, location, description, occupancy, and photo. |Reservation, Lottery|
+| Have a specific QR Code for each site | Reservation, QRScanner, UserRepository|
+
+### Time/Date
+| Responsibilities | Collaborators |
+|Show time and date a campsite can be booked or is booked | Reservations | 
+
+
+
+
+
+
+
