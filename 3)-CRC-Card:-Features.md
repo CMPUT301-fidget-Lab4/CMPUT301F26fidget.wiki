@@ -39,7 +39,7 @@
 ### Messages 
 | Responsibilities | Collaborators |
 | --- | --- |
-| Save all the message between an owner and entrant | Profile, UserRepository, MessageView | 
+| Save all the message between an owner and entrant | Profile, UserRepository, MessageView, FireBase | 
 
 
 
