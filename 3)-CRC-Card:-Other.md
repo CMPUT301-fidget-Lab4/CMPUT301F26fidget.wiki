@@ -19,8 +19,9 @@
 | Have a specific QR Code for each site | Reservation, QRScanner, UserRepository|
 
 ### Time/Date
-| --- | --- |
+
 | Responsibilities | Collaborators |
+| --- | --- |
 |Show time and date a campsite can be booked or is booked | Reservations | 
 
 
