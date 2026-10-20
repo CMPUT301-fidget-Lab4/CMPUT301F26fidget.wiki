@@ -32,8 +32,8 @@
 | Join & Leave a lottery waiting list for a campsite/Opt In/Out of notifications  | Notifications  | 
 | Reserve a campsite for a specific date and time and view active and past reservations. The ability to cancel reservations | Reservation | 
 | View app policy & guidelines | AppPolicy |
-| Rate a campsite | Campsite | 
-| View QR Codes | QRcode |
+| Rate a campsite | Campsite, Time/Date | 
+| View QR Codes | QRcodeScanner |
 
 
 
