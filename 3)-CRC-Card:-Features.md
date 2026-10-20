@@ -15,7 +15,7 @@
 
 | Responsibilities | Collaborators |
 | --- | --- |
-| Store the campsite's name, location, description, occupancy, and photo. |Reservation, Lottery|
+| Store all campsite's name, location, description, occupancy, and photo. |Reservation, Lottery|
 | Have a specific QR Code for each site | Reservation, QRScanner, UserRepository|
 
 ### Time/Date
@@ -35,6 +35,11 @@
 | Responsibilities | Collaborators |
 | --- | --- |
 | Have the ability to give a rating on a campsite| Campsite | 
+
+### Messages 
+| Responsibilities | Collaborators |
+| --- | --- |
+| Save all the message between an owner and entrant | Profile, UserRepository, MessageView | 
 
 
 
