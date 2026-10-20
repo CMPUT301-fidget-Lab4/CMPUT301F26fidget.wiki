@@ -12,7 +12,7 @@
 | Responsibilities | Collaborators |
 | --- | --- |
 | Receive sign-in or device identification requests from the login screen. | LoginScreen |
-| Ask the repository to identify or sign in the user through Firebase. | Function in the loginController UserRepository |
+| Ask the repository to identify or sign in the user through Firebase. |UserRepository |
 | Get the roles assigned to the user. | Profile |
 | Tell the login screen which roles the user can access. | LoginScreen |
 | Check that the user has the selected role. | Profile |
@@ -28,3 +28,13 @@
 | Keep the roles assigned to the user. A user can have more than one role. | UserRepository, LoginController |
 | Keep the user's notification preference. | UserRepository |
 | Check whether the user has a given role. | LoginController |
+
+### UserRepository << Model >>
+
+| Responsibilities | Collaborators |
+| --- | --- |
+| Load a user's profile and assigned roles using their user ID. | Firebase, Profile, LoginController |
+| Create and save a new profile. | Firebase, Profile |
+| Save changes to contact details, photo references, and notification preferences. | Firebase, Profile |
+| Delete stored profile data when requested. | Firebase, Profile |
+| Listen for profile changes and return updated information. | Firebase, Profile |
