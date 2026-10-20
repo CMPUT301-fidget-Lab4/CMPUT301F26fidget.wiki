@@ -29,6 +29,14 @@
 | Keep the user's notification preference. | UserRepository |
 | Check whether the user has a given role. | LoginController |
 
+
+### AppPolicyView << View >>
+
+| Responsibilities | Collaborators |
+| --- | --- |
+| Display the app's policies and guidelines. | LoginScreen |
+
+
 ### UserRepository << Model >>
 
 | Responsibilities | Collaborators |
