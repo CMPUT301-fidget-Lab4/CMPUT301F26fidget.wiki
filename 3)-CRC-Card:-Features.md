@@ -29,7 +29,7 @@
 | --- | --- |
 |Give out notifications on reserving a site | Reservation | 
 |Give out notifications on winning or losing a lottery | Lottery | 
-|Give out notifications on cancelling a reservation | Reservation, MyEntriesView  | 
+|Give out notifications on cancelling a reservation | Reservation, MyEntriesView, InboxView | 
 
 
 
