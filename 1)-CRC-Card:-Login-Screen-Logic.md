@@ -1,56 +1,52 @@
-### LoginScreen << View >>
+
+### HomeScreen `<< View >>`
 
 | Responsibilities | Collaborators |
 | --- | --- |
-| Show the login screen and a button to continue and which roles the user can access.  | LoginController |
-| Send a sign-in or device identification request to the controller. | LoginController |
-| Show a loading message while the user's information is checked. | LoginController |
-| Show an error message if the user cannot sign in. | LoginController |
+| Show a loading indicator while the app checks for a profile. | `AuthState` |
+| Show **Sign up** when the lookup finds no profile. Show an error when the lookup fails. | `AuthState`, `Signup` |
+| Open the dashboard automatically when a profile is found and remove the welcome screen from the back stack. | `AuthState`, `NavController`, `MainScreen` |
 
-### LoginController << Controller >>
-
-| Responsibilities | Collaborators |
-| --- | --- |
-| Receive sign-in or device identification requests from the login screen. | LoginScreen |
-| Ask the repository to identify or sign in the user through Firebase. |UserRepository |
-| Get the roles assigned to the user. | Profile |
-| Tell the login screen which roles the user can access. | LoginScreen |
-| Check that the user has the selected role. | Profile |
-| Tell the login screen when to show loading or error messages. | LoginScreen |
-
-### Profile << Model >>
+### Signup `<< View >>`
 
 | Responsibilities | Collaborators |
 | --- | --- |
-| Keep the user's unique ID. | UserRepository |
-| Keep the user's name, email, and phone number which can be updated | UserRepository |
-| Keep a reference to the user's profile image. | UserRepository |
-| Keep the roles assigned to the user. A user can have more than one role. | UserRepository, LoginController |
-| Keep the user's notification preference. | UserRepository |
-| Check whether the user has a given role. | LoginController |
-| Search for a campsite | DiscoverView | 
-| Join & Leave a lottery waiting list for a campsite/Opt In/Out of notifications  | Notifications  | 
-| Reserve a campsite for a specific date and time and view active and past reservations. The ability to cancel reservations | Reservation | 
-| View app policy & guidelines | AppPolicy |
-| Rate a campsite | Campsite, Time/Date | 
-| View QR Codes | QRcodeScanner |
-| Have the ability to contact owners of campsites| Messages |
+| Collect a name, email, phone number, and one account type. The choices are Entrant, Campsite Owner, and Admin. | `User` |
+| Require all fields, construct a `User` with the current Android device ID, and submit it through the registration callback. | `User`, `UserRepository` |
+| Request navigation to the dashboard immediately after submitting the profile. | `NavController`, `MainScreen` |
 
-
-
-### AppPolicy
+### MainActivity `<< Controller >>`
 
 | Responsibilities | Collaborators |
 | --- | --- |
-| Display the app's policies and guidelines. | LoginScreen |
+| Read `Settings.Secure.ANDROID_ID` at startup and create the profile repository for that device. | `Settings.Secure`, `UserRepository` |
+| Supply the current profile, account state, and registration callback to the navigation host. Close the profile listener when the activity is destroyed. | `UserRepository`, `CampsiteApp` |
 
-
-### UserRepository << Model >>
+### CampsiteApp `<< Controller >>`
 
 | Responsibilities | Collaborators |
 | --- | --- |
-| Load a user's profile and assigned roles using their user ID. | Firebase, Profile, LoginController |
-| Create and save a new profile. | Firebase, Profile |
-| Save changes to contact details, photo references, and notification preferences. | Firebase, Profile |
-| Delete stored profile data when requested. | Firebase, Profile |
-| Listen for profile changes and return updated information. | Firebase, Profile |
+| Start navigation at `HomeScreen` and connect the welcome, signup, and dashboard routes. | `NavHost`, `HomeScreen`, `Signup`, `MainScreen` |
+| Pass the current profile to the dashboard so it can show the options for that user's account type. | `User`, `MainScreen` |
+
+### UserRepository `<< Model >>`
+
+| Responsibilities | Collaborators |
+| --- | --- |
+| Observe the Firestore `users` collection and match profiles against the current device ID. Skip cached snapshots when deciding whether the device has a profile. | Firestore, `User` |
+| Start in `Loading` and publish `LoggedIn`, `NotRegistered`, or `Error` as the lookup progresses. | `AuthState`, `HomeScreen` |
+| Save a new profile in Firestore using the device ID as its document ID. | Firestore, `User`, `Signup` |
+
+### AuthState `<< Model >>`
+
+| Responsibilities | Collaborators |
+| --- | --- |
+| Represent the account lookup states `Loading`, `NotRegistered`, `LoggedIn(user)`, and `Error`. | `UserRepository`, `HomeScreen`, `User` |
+
+### User `<< Model >>`
+
+| Responsibilities | Collaborators |
+| --- | --- |
+| Store the device ID, contact details, and a single account type in `userType`. | `Signup`, `UserRepository`, `MainScreen` |
+
+**Navigation timing.** Returning-user navigation follows the repository's `LoggedIn` state. Signup requests dashboard navigation as soon as it submits the write, before Firestore confirms the save.
