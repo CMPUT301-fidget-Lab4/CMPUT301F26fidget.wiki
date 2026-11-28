@@ -195,3 +195,41 @@
 | --- | --- |
 | Check stay eligibility and save one rating and one review per entrant per campsite. Observe the campsite's ratings and reviews. | Firestore, `FeedbackEligibility`, `Rating`, `Review`, `CampsiteFeedbackSection` |
 | Update the campsite's rating totals and average in the same transaction as a rating change. Let admins remove ratings and reviews independently. | `RatingTotals`, `Campsite`, `CampsiteFeedbackSection` |
+
+## App and feature coordination
+
+### MainActivity `<< Controller >>`
+
+| Responsibilities | Collaborators |
+| --- | --- |
+| Read the Android device ID at startup, initialize the repositories, and supply the current profile, account state, and callbacks to the navigation host. | `Settings.Secure`, `UserRepository`, `CampsiteApp` |
+| Run lottery draw checks and notification observers while the activity is at least `STARTED`. Request Android notification permission when an opted-in profile needs it. | `LotteryRepository`, `NotificationRepository`, `AndroidLotteryNotificationPresenter` |
+| Close the campsite and profile listeners when the activity is destroyed. | `CampsiteRepository`, `UserRepository` |
+
+### CampsiteApp `<< Controller >>`
+
+| Responsibilities | Collaborators |
+| --- | --- |
+| Define the welcome, signup, dashboard, and feature routes. Supply each screen with the state and callbacks it needs. | `NavHost`, `HomeScreen`, `Signup`, `MainScreen` |
+| Use the same handler for Android Back and the on-screen Back button in Notifications. Return to the dashboard when a profile is available or to the welcome screen otherwise. | `NotificationsScreen`, `MainScreen`, `HomeScreen`, `NavController` |
+
+### CreateLotteryController `<< Controller >>`
+
+| Responsibilities | Collaborators |
+| --- | --- |
+| Ask the lottery repository which campsites the user can select and delegate validation of the registration and booking options. | `LotteryRepository`, `CreateLotteryFlow` |
+| Convert validated form fields and submit the lottery through the repository. Prevent duplicate submissions while creation is in progress. | `Registration`, `BookingSchedule`, `LotteryRepository` |
+| Expose creation progress and report success or failure for the submitted lottery. | `CreateLotteryFlow` |
+
+### CreateLotteryFlow `<< Controller >>`
+
+| Responsibilities | Collaborators |
+| --- | --- |
+| Preserve form values as the user moves between lottery setup and booking period selection. Handle forward and Back navigation between the two steps. | `CreateLotteryScreen`, `PickBookingPeriodsScreen`, `NavController` |
+| Display creation progress and errors. Return to the previous route after successful creation. | `CreateLotteryController`, `NavController` |
+
+### LotteryNotificationViewModel `<< ViewModel >>`
+
+| Responsibilities | Collaborators |
+| --- | --- |
+| Retain the same `NotificationRepository` instance across activity recreation, preserving its in-memory tracking of alerts already posted. | `MainActivity`, `NotificationRepository` |
