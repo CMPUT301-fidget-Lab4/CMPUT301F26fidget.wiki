@@ -33,7 +33,7 @@
 | Display all campsites in the search view or the signed-in user's campsites in **View my campsites**. | `MainScreen` |
 | Filter by location, minimum capacity, and a selected date. Show availability messages and offer a retry when date availability fails to load. | `AdaptiveDatePickerDialog` |
 | Show campsite capacity and active lottery information, including waitlist size and registration deadline where available. Open the selected campsite's details. | `CampsiteDetailsScreen` |
-| Offer campsite registration to campsite owners and admins from their campsite list. | `RegisterCampsiteScreen` |
+| Offer **Register a new campsite** to campsite owners and admins from both **Search for campsites** and **View my campsites**. | `RegisterCampsiteScreen` |
 
 ### CampsiteDetailsScreen `<< View >>`
 
