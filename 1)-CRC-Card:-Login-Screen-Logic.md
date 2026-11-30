@@ -1,17 +1,31 @@
-### HomeScreen `<< View >>`
+## Overview
+
+The app opens the dashboard for returning users and offers signup when it finds no profile.
+
+## Firebase sign-in
+
+`AppSetup` signs in with Firebase and looks up the profile ID. `UserRepository` checks Firestore for that profile, and the app offers a retry if the Firebase connection fails during startup.
+
+## Welcome and signup
+
+### HomeScreen
+
+The welcome screen follows the profile lookup state.
 
 | Responsibilities | Collaborators |
-| --- | --- |
-| Show the welcome screen and a loading indicator while the app checks for an account. | — |
-| Show **Sign up** if no account is found. Open the signup form when tapped. | `Signup`, `NavController` |
-| Show an error message if the account check fails. | — |
-| Open the dashboard automatically for returning users and remove the welcome screen from the back stack. | `MainScreen`, `NavController` |
+|---|---|
+| Show a loading indicator while the profile lookup is pending and an error message if it fails. | `AuthState` |
+| Offer **Sign up** when the lookup finds no profile and open the signup form on request. | `AuthState`, `Signup`, `NavController` |
+| Open the dashboard when the lookup finds the current profile and remove the welcome screen from the back stack. | `AuthState`, `MainScreen`, `NavController` |
 
-### Signup `<< View >>`
+### Signup
+
+The signup form submits a profile for the current Firebase session.
 
 | Responsibilities | Collaborators |
-| --- | --- |
-| Display fields for name, email, and phone number. | — |
-| Let the user select one account type from Entrant, Campsite Owner, and Admin. Highlight the selected option. | — |
-| Show an error when the user submits with a missing field or account type. | — |
-| Submit the completed form and immediately request navigation to the dashboard. Remove the welcome and signup screens from the back stack. | `MainScreen`, `NavController` |
+|---|---|
+| Collect a name, email address, phone number, and one account type. The form offers Entrant, Campsite Owner, and Admin, and requires a value for every field. | `User` |
+| Build a `User` with the resolved profile ID and pass it to the registration callback, which submits a write to `users/{profileId}`. | `CampsiteApp`, `UserRepository`, `User` |
+| Request dashboard navigation as soon as the write is submitted and clear the welcome and signup screens from the back stack. | `MainScreen`, `NavController` |
+
+The form offers Admin. The checked-in Firestore rules allow self-registration for Entrant and Campsite Owner only.
