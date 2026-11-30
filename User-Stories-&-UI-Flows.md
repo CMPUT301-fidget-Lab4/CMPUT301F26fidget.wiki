@@ -8,8 +8,8 @@ This page follows six tasks in the Fidget Campsite Reservation System app.
 | --- | --- |
 | New user | Create an entrant or campsite owner profile on first use. |
 | Entrant | Browse campsites, join an eligible lottery waitlist, and book or cancel their own reservation. |
-| Campsite Owner | Browse campsite listings and register or manage their own campsites. |
-| Admin | Use the administrative destinations for profiles, campsites, lotteries, reservations, and notification logs. Admin access requires a provisioned profile under the checked-in Firestore rules. |
+| Campsite Owner | Search the full catalogue or their own listings, register campsites, and manage their listings. |
+| Admin | Search the full catalogue or their own listings and use the administrative destinations for profiles, campsites, lotteries, reservations, and notification logs. Admin access requires a provisioned profile under the checked-in Firestore rules. |
 
 ## User Story Index
 
@@ -48,6 +48,8 @@ This page follows six tasks in the Fidget Campsite Reservation System app.
 2. Enter a term in **Search campsites** or use **Filters** to narrow the results.
 3. In **List**, tap a campsite in the results. To use the map, tap **Map**, select a campsite pin, then tap **View campsite**.
 4. Review the campsite’s location, capacity, amenities, and any listed rules.
+
+Entrants, Campsite Owners, and Admins can use **Search for campsites** to search the full catalogue. Campsite Owners and Admins can use the same controls in **View my campsites** to search their own listings.
 
 <img src="./assets/user-flows/us-02-find-campsite.svg" alt="US-02. Switch from the campsite results list to Map, select a pin, and open the campsite details.">
 
@@ -102,10 +104,10 @@ This page follows six tasks in the Fidget Campsite Reservation System app.
 **I want to** register a campsite with its location, capacity, and listing details,  
 **So that** other users can find it and I can manage it from my campsite list.
 
-1. Open **View my campsites** and tap **Register a new campsite**.
+1. Open **View my campsites** and tap **Register a new campsite** in the owned campsite search.
 2. Enter an unused campsite name, a complete street address, and the maximum occupancy. Use **Description (amenities)** to describe the site and its amenities. Add any applicable rules, tags, or a photo.
-3. Tap **Register Campsite**. After a successful save, confirm that the new listing appears in the owned list.
+3. Tap **Register Campsite**. Back in **View my campsites**, look for the new listing. Clear any search or filters that would hide it.
 
-<img src="./assets/user-flows/us-06-register-campsite.svg" alt="US-06. Open the owned campsite list, fill the registration form, and locate the saved listing.">
+<img src="./assets/user-flows/us-06-register-campsite.svg" alt="US-06. Open the owned campsite search, fill the registration form, and locate the saved listing.">
 
 **Expected outcome** — The campsite is saved, linked to the owner’s profile, and available in their campsite list.
